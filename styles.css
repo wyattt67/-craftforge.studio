@@ -1,0 +1,450 @@
+/* ==========================================================================
+   1. CORE GLOBAL VARIABLES & LIGHTBOX STYLE CONFIGURATION
+   ========================================================================== */
+body {
+  background-color: #121212;
+  color: #e0e0e0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page Hiding/Showing Routing Core Toggle Engine */
+.page-section {
+  display: none; /* Hidden by default across every page view block */
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.page-section.active {
+  display: block; /* Visible ONLY when navigation class logic triggers active matching */
+}
+
+/* ==========================================================================
+   2. SITE HEADER & NAVIGATION CONFIGURATION
+   ========================================================================== */
+header {
+  background-color: #1e1e1e;
+  padding: 15px 30px;
+  border-bottom: 3px solid #ff7a00; /* Custom premium styling layout alert lines */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.logo::first-letter {
+  color: #ff7a00; /* Custom accent color toggle tracking */
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-link {
+  color: #aaaaaa;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 4px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.current {
+  color: #ff7a00;
+  background-color: #1a1a1a;
+}
+
+.nav-link.highlight {
+  background-color: #2b2b2b;
+  border: 1px solid #ff7a00;
+  color: #ff7a00;
+}
+
+.nav-link.highlight:hover {
+  background-color: #ff7a00;
+  color: #121212;
+}
+
+/* ==========================================================================
+   3. LANDING DISPLAY HERO ELEMENTS
+   ========================================================================== */
+.hero {
+  max-width: 800px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 44px;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #ffffff;
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.content-header p {
+  font-size: 16px;
+  color: #888888;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+p {
+  font-size: 18px;
+  color: #aaaaaa;
+  line-height: 1.6;
+}
+
+/* Center Landing Grid CTA Buttons Layout tracking */
+.hero-buttons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-main,
+.btn-premium,
+.btn-download {
+  display: inline-block;
+  padding: 12px 26px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s;
+}
+
+.btn-main {
+  background-color: #252525;
+  color: #ffffff;
+  border: 1px solid #3a3a3a;
+}
+
+.btn-main:hover {
+  background-color: #333333;
+}
+
+.btn-premium {
+  background-color: #ff7a00;
+  color: #ffffff;
+}
+
+.btn-premium:hover {
+  background-color: #e06b00;
+}
+
+/* ==========================================================================
+   4. MODPACK DATABASE DIRECTORY ROW-CARDS (HORIZONTAL STYLE LISTINGS)
+   ========================================================================== */
+.pack-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.pack-card {
+  background-color: #1c1c1c;
+  border: 1px solid #2d2d2d;
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.pack-card:hover {
+  background-color: #232323;
+  border-color: #ff7a00;
+  transform: translateY(-1px);
+}
+
+.pack-thumbnail {
+  font-size: 30px;
+  background-color: #111111;
+  border: 1px solid #252525;
+  width: 64px;
+  height: 64px;
+  line-height: 64px;
+  border-radius: 6px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pack-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pack-info h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pack-info h3:hover {
+  color: #ff7a00;
+}
+
+.pack-info p {
+  margin: 0;
+  font-size: 14px;
+  color: #999999;
+  line-height: 1.4;
+}
+
+.badge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.badge.free {
+  background-color: #1b2735;
+  color: #4da3ff;
+  border: 1px solid #264366;
+}
+
+/* ==========================================================================
+   5. DETAILED INFORMATION MODAL LAYOUTS (THE POP-UP VIEW)
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-content {
+  background-color: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 35px;
+  max-width: 550px;
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #888888;
+  font-size: 32px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: #ffffff;
+  text-align: left;
+  font-size: 24px;
+  border-bottom: 1px solid #2d2d2d;
+  padding-bottom: 15px;
+}
+
+.modal-content p {
+  font-size: 15px;
+  color: #cccccc;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+
+.btn-download {
+  background-color: #ff7a00;
+  color: #ffffff;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.btn-download:hover {
+  background-color: #e06b00;
+}
+
+/* ==========================================================================
+   6. PREMIUM OPTIMIZATION ORDER FORM LAYOUT ELEMENTS
+   ========================================================================== */
+.order-form-container {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: #1c1c1c;
+  padding: 35px;
+  border-radius: 8px;
+  border: 1px solid #2d2d2d;
+}
+
+.order-form-container h2 {
+  text-align: left;
+  margin-top: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #aaaaaa;
+}
+
+input,
+select,
+textarea {
+  background-color: #262626;
+  border: 1px solid #3a3a3a;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #ff7a00;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn-submit {
+  background-color: #ff7a00;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 16px;
+  border: none;
+  padding: 14px;
+  border-radius: 4px;
+  margin-top: 25px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #e06b00;
+}
+
+/* Surprise Me Optional Alternative CTA Toggle Section */
+.surprise-container {
+  margin-top: 35px;
+  text-align: center;
+  border-top: 1px dashed #333333;
+  padding-top: 25px;
+}
+
+.surprise-container p {
+  font-size: 13px;
+  color: #666666;
+  margin-bottom: 12px;
+}
+
+.btn-surprise {
+  display: block;
+  background-color: #2b2b2b;
+  color: #ffffff;
+  border: 1px solid #3e3e3e;
+  padding: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 4px;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-surprise:hover {
+  background-color: #333333;
+  border-color: #ff7a00;
+}
+
+/* ==========================================================================
+   7. COMPACT RESPONSIVE LAYOUT CONSTRAINTS (MOBILE DISPLAY ENGINE)
+   ========================================================================== */
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .pack-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .badge {
+    align-self: center;
+  }
+}

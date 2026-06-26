@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CraftForge Studio | Modpack Hub & Optimization</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main Navigation Bar -->
+    <header>
+      <div class="logo">CraftForge Studio</div>
+      <nav>
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#java" class="nav-link">Java Packs</a>
+        <a href="#bedrock" class="nav-link">Bedrock Packs</a>
+        <a href="#custom" class="nav-link highlight">Order Custom</a>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         PAGE 1: THE HOMEPAGE SECTION 
+         ========================================== -->
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <h1>Your Ultimate Modlists, Fully Optimized.</h1>
+        <p>
+          We configure custom modpacks to ensure zero software conflicts and
+          peak hardware performance.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#java" class="btn-main">Browse Java Edition</a>
+          <a href="#bedrock" class="btn-main">Browse Bedrock Edition</a>
+          <a href="#custom" class="btn-premium">Order Custom Labor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: JAVA EDITION AREA (CURSEFORGE STYLE)
+         ========================================== -->
+    <section id="java" class="page-section">
+      <div class="content-header">
+        <h2>Java Edition Library</h2>
+        <p>
+          Browse community configurations. Click any pack for details and
+          downloads.
+        </p>
+      </div>
+
+      <div class="pack-grid">
+        <!-- Java Card 1 -->
+        <div
+          class="pack-card"
+          onclick="openModal('Medieval RPG Core', 'A massive exploration overhaul containing over 45 combat, quest, and performance mods perfectly balanced together. Includes custom skill trees, dungeon generation, and optimized memory allocations.', 'YOUR_JAVA_LINK_1')"
+        >
+          <div class="pack-thumbnail">⚔️</div>
+          <div class="pack-info">
+            <h3>Medieval RPG Core</h3>
+            <span class="badge free">Free</span>
+            <p>Combat, quests, and optimizations.</p>
+          </div>
+        </div>
+
+        <!-- Java Card 2 -->
+        <div
+          class="pack-card"
+          onclick="openModal('Tech Automation Lite', 'An industrial machinery and factory logistics setup engineered cleanly for mid-range laptops. Automate mining, energy production, and storage systems with zero lag.', 'YOUR_JAVA_LINK_2')"
+        >
+          <div class="pack-thumbnail">⚙️</div>
+          <div class="pack-info">
+            <h3>Tech Automation Lite</h3>
+            <span class="badge free">Free</span>
+            <p>Industrial machinery and factory logistics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+           PAGE 3: BEDROCK EDITION AREA (CURSEFORGE STYLE)
+           ========================================== -->
+    <section id="bedrock" class="page-section">
+      <div class="content-header">
+        <h2>Bedrock Edition Library</h2>
+        <p>Browse optimized .mcpack resource and behavior libraries.</p>
+      </div>
+
+      <div class="pack-grid">
+        <!-- Bedrock Card 1 -->
+        <div
+          class="pack-card"
+          onclick="openModal('mystery mods','adds a horror mod to your world, do you dare to put this mod onto your minecraft world Important put experiment apis on .','https://drive.google.com/file/d/1krV6OKp6kCU6hU76Z809UdulCXPVru3i/view?usp=drive_link')"
+        >
+         <!-- Inside your pack card layout -->
+         <div class="pack-thumbnail">
+          <!-- Clean, direct image file link -->
+          <img src="https://imgur.com/a/h4HAqvL" alt="Mod Pack Thumbnail">
+      </div>
+      
+        <!-- Bedrock Card 2 -->
+        <div
+          class="pack-card"
+          onclick="openModal('Ultra Shaders & UI', 'Enhances block textures, lighting layouts, dynamic shadows, and inventory screens without introducing performance throttling.', 'YOUR_BEDROCK_LINK_2')"
+        >
+          <div class="pack-thumbnail">☀️</div>
+          <div class="pack-info">
+            <h3>Ultra Shaders & UI</h3>
+            <span class="badge free">Free</span>
+            <p>Lighting overhauls and interface cleanups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+           MODAL DETAIL WINDOW (THE POP-UP BOX)
+           ========================================== -->
+    <div id="packModal" class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-content">
+        <span
+          class="close-btn"
+          onclick="document.getElementById('packModal').style.display='none'"
+          >&times;</span
+        >
+        <h2 id="modalTitle">Pack Name</h2>
+        <p id="modalDescription">Detailed mod description goes here...</p>
+        <a id="modalDownloadBtn" href="#" class="btn-download" target="_blank"
+          >Download Pack Files</a
+        >
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 4: THE 5-BOX CUSTOM LABOR REQUEST FORM 
+         ========================================== -->
+    <section id="custom" class="page-section">
+      <div class="order-form-container">
+        <h2>Request Custom Optimization Labor</h2>
+        <p>
+          Fill out the fields below. Our team handles the technical config labor
+          to fit your hardware.
+        </p>
+
+        <!-- Replace the action URL with your FormBold string link -->
+        <form action="https://formbold.com/s/obYJd" method="POST">
+          <!-- Box 1: Name -->
+          <label for="user-name">1. Your Name / Nickname:</label>
+          <input
+            type="text"
+            id="user-name"
+            name="name"
+            placeholder="e.g., Steve"
+            required
+          />
+
+          <!-- Box 2: Email -->
+          <label for="user-email">2. Your Email Address:</label>
+          <input
+            type="email"
+            id="user-email"
+            name="email"
+            placeholder="e.g., alex@example.com"
+            required
+          />
+
+          <!-- Box 3: Minecraft Version -->
+          <label for="mc-version">3. Minecraft Version & Edition:</label>
+          <input
+            type="text"
+            id="mc-version"
+            name="version"
+            placeholder="e.g., Java 1.20.4 or Bedrock 1.21"
+            required
+          />
+
+          <!-- Box 4: Mod Scope / Type -->
+          <label for="mod-style"
+            >4. Mod Type (Single feature or multi-feature pack?):</label
+          >
+          <input
+            type="text"
+            id="mod-style"
+            name="mod_type"
+            placeholder="e.g., RPG focus, or a mashup of Magic + Tech"
+            required
+          />
+
+          <!-- Box 5: Detailed Description -->
+          <label for="detailed-desc">5. Detailed Project Vision:</label>
+          <textarea
+            id="detailed-desc"
+            name="description"
+            rows="5"
+            placeholder="Describe exactly how you want the mods to behave, specific items, or custom mechanics..."
+            required
+          ></textarea>
+
+          <!-- Pricing Tier Selection Selection -->
+          <label for="difficulty"
+            >Select Modpack Difficulty & Labor Price:</label
+          >
+          <select id="difficulty" name="difficulty" required>
+            <option value="" disabled selected>
+              -- Choose Mod Count / Complexity --
+            </option>
+            <option value="Easy Modpack ($1)">
+              Easy Modpack (Small / Under 30 Mods) — $1
+            </option>
+            <option value="Medium Modpack ($5)">
+              Medium Modpack (Standard / Balanced List) — $5
+            </option>
+            <option value="Hard Modpack ($10)">
+              Hard Modpack (Large / Deep Configurations) — $10
+            </option>
+            <option value="Insanely Hard Modpack ($15)">
+              Insanely Hard Modpack (Massive / Expert Packs) — $15
+            </option>
+          </select>
+
+          <button type="submit" class="btn-submit">
+            Submit Optimization Request
+          </button>
+        </form>
+
+        <!-- The "Surprise Me" Alternative Tier -->
+        <div class="surprise-container">
+          <p>Don't want to customize anything?</p>
+          <a href="#java" class="btn-surprise">Surprise Me! (Free Version)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Engine Script making page switching work automatically -->
+    <script>
+      function handleRouting() {
+        const hash = window.location.hash || "#home";
+
+        // Hide all pages completely
+        document.querySelectorAll(".page-section").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        // Un-highlight navigation anchors
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("current");
+        });
+
+        // Find the matching targeted ID section block
+        const targetSection = document.querySelector(hash);
+        if (targetSection) {
+          targetSection.classList.add("active");
+        }
+
+        // Highlight matching nav anchor element
+        const activeLink = document.querySelector(`nav a[href="${hash}"]`);
+        if (activeLink) {
+          activeLink.classList.add("current");
+        }
+      }
+
+      // Listen for user click interactions on navigation buttons
+      window.addEventListener("hashchange", handleRouting);
+      window.addEventListener("load", handleRouting);
+    </script>
+  </body>
+</html>
+// Function to populate and display the detail window function openModal(title,
+description, downloadUrl) { document.getElementById('modalTitle').innerText =
+title; document.getElementById('modalDescription').innerText = description;
+document.getElementById('modalDownloadBtn').href = downloadUrl;
+document.getElementById('packModal').style.display = 'flex'; } // Close the
+modal window when clicking outside the box area function closeModal(event) { if
+(event.target.id === 'packModal') {
+document.getElementById('packModal').style.display = 'none'; } }
